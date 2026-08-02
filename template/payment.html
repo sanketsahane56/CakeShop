@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout & Secure Payment | SweetCraft Bakery{% endblock %}
+
+{% block extra_head %}
+<!-- Official Razorpay Checkout JS SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Delivery & Secure Payment Checkout</h1>
+  <p style="color: var(--color-text-muted); margin-bottom: 30px;">Complete your delivery details to confirm your order</p>
+
+  <form action="{% url 'payment_now' %}" method="POST" id="checkoutForm">
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_payment_id" id="razorpayPaymentIdInput">
+
+    <div class="cart-layout">
+      <!-- Shipping Address Form -->
+      <div style="background: #FFF; padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <h3 style="font-size: 1.3rem; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+          1. Delivery Shipping Information
+        </h3>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" name="fullName" id="shipFullName" value="{{ user.get_full_name|default:user.username }}" required class="form-input" placeholder="e.g. Aarav Sharma">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" name="email" id="shipEmail" value="{{ user.email }}" required class="form-input" placeholder="name@example.com">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">Mobile Phone Number *</label>
+            <input type="text" name="phone" id="shipPhone" value="{{ user_profile.phone|default:'' }}" required class="form-input" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pincode / Postal Code *</label>
+            <input type="text" name="Pincode" value="{{ user_profile.pincode|default:'411001' }}" required class="form-input" placeholder="411001">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Delivery Street Address *</label>
+          <textarea name="Address" rows="3" required class="form-textarea" placeholder="Flat No., Building Name, Street Name">{{ user_profile.address|default:'' }}</textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">City *</label>
+            <input type="text" name="City" value="{{ user_profile.city|default:'Pune' }}" required class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">State *</label>
+            <input type="text" name="State" value="{{ user_profile.state|default:'Maharashtra' }}" required class="form-input">
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.3rem; margin: 30px 0 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+          2. Select Payment Method
+        </h3>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          
+          <!-- UPI Option -->
+          <div id="upiPaymentContainer" style="border: 2px solid var(--color-accent); padding: 20px; border-radius: var(--radius-sm); background: rgba(230,161,92,0.08); transition: all 0.4s ease-in-out;">
+            <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="radio" name="payment_method" value="UPI / PhonePe / GPay" checked onchange="togglePaymentBoxes('upi')">
+                <strong style="font-size: 1.05rem;">Razorpay Online UPI / PhonePe / GPay / QR</strong>
+              </div>
+              <span id="upiStatusBadge" class="badge" style="background: var(--color-success); color: #FFF; font-weight: 700; font-size: 0.85rem; padding: 6px 12px;">
+                ⚡ Razorpay Verified
+              </span>
+            </label>
+
+            <div id="payBoxUpi" style="padding-top: 14px; border-top: 1px dashed var(--color-border); display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+                
+                <!-- QR Code Box -->
+                <div id="qrCodeCard" style="background: #FFF; padding: 12px; border: 2px solid var(--color-accent); border-radius: var(--radius-md); text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=8263905159-4@ybl%26pn=SweetCraftBakery%26am={{ cart_data.grand_total }}%26cu=INR" alt="UPI QR Code" style="width: 140px; height: 140px; display: block; margin: 0 auto;">
+                  <span style="display: block; font-size: 0.78rem; color: var(--color-primary); font-weight: 700; margin-top: 6px;">Scan with GPay / PhonePe / Paytm</span>
+                </div>
+
+                <div style="flex-grow: 1;">
+                  <label class="form-label" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary);">Official Store UPI ID</label>
+                  <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                    <input type="text" value="8263905159-4@ybl" readonly class="form-input" style="font-size: 0.95rem; font-weight: 800; color: var(--color-primary); background: #FFF4E5; border: 1px solid var(--color-accent);" id="merchantUpiId">
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="navigator.clipboard.writeText('8263905159-4@ybl'); alert('UPI ID copied to clipboard!');">Copy</button>
+                  </div>
+                  
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" onclick="openRazorpayCheckout()" class="btn btn-sm btn-primary" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; font-weight: 700;">
+                      💳 Pay via Razorpay Gateway (QR / GPay / Cards)
+                    </button>
+                  </div>
+                  <small style="color: var(--color-text-muted); display: block; margin-top: 8px;">Secured by Razorpay Official Payment Gateway (Key: {{ razorpay_key_id }}).</small>
+                </div>
+              </div>
+
+              <!-- Instant Green Success State Box -->
+              <div id="paymentSuccessNotice" style="background: #FFF; padding: 16px; border-radius: var(--radius-sm); border: 2px solid var(--color-accent); text-align: center; transition: all 0.4s ease;">
+                <div id="pendingQrText">
+                  <p style="font-size: 0.95rem; font-weight: 700; color: var(--color-primary); margin-bottom: 10px;">
+                    📲 Click below to open Official Razorpay Payment Popup (QR / GPay / Card):
+                  </p>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="openRazorpayCheckout()" style="background: #28a745; border-color: #28a745; color: #FFF; font-size: 1rem; font-weight: 700; padding: 12px 24px;">
+                    <i class="fa-solid fa-credit-card"></i> Pay Now via Razorpay QR / GPay
+                  </button>
+                </div>
+
+                <div id="completedQrText" style="display: none; background: #D4EDDA; border: 2px solid #28A745; padding: 16px; border-radius: var(--radius-sm); animation: fadeInGreen 0.5s ease-in-out;">
+                  <div style="font-size: 2.2rem; color: #28A745; margin-bottom: 6px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <h4 style="color: #155724; font-size: 1.25rem; font-weight: 800; margin-bottom: 4px;">
+                    Razorpay Payment Successful! 🎉
+                  </h4>
+                  <p style="color: #155724; font-size: 0.9rem; font-weight: 600; margin: 0;" id="paymentTxnIdText">
+                    Online payment of <strong>₹{{ cart_data.grand_total }}</strong> verified successfully! Processing order...
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Card Option -->
+          <div style="border: 1px solid var(--color-border); padding: 18px; border-radius: var(--radius-sm);">
+            <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="radio" name="payment_method" value="Credit / Debit Card" onchange="togglePaymentBoxes('card')">
+                <strong>Credit / Debit Card (Visa, MasterCard, RuPay)</strong>
+              </div>
+              <i class="fa-solid fa-credit-card" style="font-size: 1.2rem; color: var(--color-text-muted);"></i>
+            </label>
+
+            <div id="payBoxCard" style="display: none; padding-top: 14px; border-top: 1px dashed var(--color-border); margin-top: 12px;">
+              <button type="button" onclick="openRazorpayCheckout()" class="btn btn-primary" style="width: 100%; padding: 12px;">
+                💳 Pay securely with Card via Razorpay
+              </button>
+            </div>
+          </div>
+
+          <!-- Cash on Delivery -->
+          <div style="border: 1px solid var(--color-border); padding: 18px; border-radius: var(--radius-sm);">
+            <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="radio" name="payment_method" value="Cash on Delivery" onchange="togglePaymentBoxes('cod')">
+                <strong>Cash on Delivery (COD)</strong>
+              </div>
+              <i class="fa-solid fa-hand-holding-dollar" style="font-size: 1.2rem; color: var(--color-text-muted);"></i>
+            </label>
+
+            <div id="payBoxCod" style="display: none; padding-top: 12px; border-top: 1px dashed var(--color-border); margin-top: 12px; font-size: 0.85rem; color: var(--color-text-muted);">
+              💵 Pay ₹{{ cart_data.grand_total }} in exact cash when our delivery partner reaches your doorstep.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Order Review Sidebar -->
+      <div>
+        <div class="cart-summary-card">
+          <h3 style="font-size: 1.3rem; margin-bottom: 16px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+            Order Breakdown
+          </h3>
+
+          <div style="max-height: 240px; overflow-y-auto; margin-bottom: 16px; padding-right: 6px;">
+            {% for item in cart_data.cart.values %}
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem;">
+                <div>
+                  <div style="font-weight: 700; color: var(--color-primary);">{{ item.quantity }}x {{ item.name }}</div>
+                  <div style="color: var(--color-text-muted); font-size: 0.8rem;">Weight: {{ item.weight }}</div>
+                </div>
+                <div style="font-weight: 700;">₹{{ item.line_total }}</div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="summary-row" style="border-top: 1px solid var(--color-border); padding-top: 10px;">
+            <span>Subtotal</span>
+            <span>₹{{ cart_data.subtotal }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span>{% if cart_data.delivery == 0 %}FREE{% else %}₹{{ cart_data.delivery }}{% endif %}</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Amount To Pay</span>
+            <span>₹{{ cart_data.grand_total }}</span>
+          </div>
+
+          <button type="button" onclick="handleOrderButtonClick()" id="mainSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 16px; font-size: 1.1rem;">
+            <i class="fa-solid fa-check-circle"></i> Complete Order & Pay
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  @keyframes fadeInGreen {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+<script>
+function triggerInstantGreenPayment(paymentId) {
+  const container = document.getElementById('upiPaymentContainer');
+  const badge = document.getElementById('upiStatusBadge');
+  const qrCard = document.getElementById('qrCodeCard');
+  const pendingText = document.getElementById('pendingQrText');
+  const completedText = document.getElementById('completedQrText');
+  const paymentTxnIdText = document.getElementById('paymentTxnIdText');
+
+  if (container) {
+    container.style.background = '#E8F5E9';
+    container.style.borderColor = '#28A745';
+  }
+  if (badge) {
+    badge.style.background = '#28A745';
+    badge.innerHTML = '✅ PAYMENT SUCCESSFUL';
+  }
+  if (qrCard) {
+    qrCard.style.borderColor = '#28A745';
+    qrCard.style.boxShadow = '0 4px 16px rgba(40,167,69,0.25)';
+  }
+  if (pendingText) pendingText.style.display = 'none';
+  if (completedText) completedText.style.display = 'block';
+  if (paymentTxnIdText && paymentId) {
+    paymentTxnIdText.innerHTML = `Razorpay Payment ID: <strong>${paymentId}</strong> verified! Order confirmed.`;
+  }
+
+  if (typeof showToast === 'function') {
+    showToast('🎉 Payment Successful! Razorpay Payment Verified.', 'success');
+  }
+}
+
+function openRazorpayCheckout() {
+  const form = document.getElementById('checkoutForm');
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const name = document.getElementById('shipFullName').value || 'Customer';
+  const email = document.getElementById('shipEmail').value || 'customer@example.com';
+  const phone = document.getElementById('shipPhone').value || '9876543210';
+  const amountPaise = Math.round(parseFloat('{{ cart_data.grand_total }}') * 100);
+
+  const options = {
+    "key": "{{ razorpay_key_id }}",
+    "amount": amountPaise,
+    "currency": "INR",
+    "name": "SweetCraft Bakery",
+    "description": "Order Payment for Fresh Cakes",
+    "image": "https://i.pinimg.com/736x/e1/05/cc/e105ccdc2dd08f9271a18ed4173a958c.jpg",
+    "handler": function (response) {
+      document.getElementById('razorpayPaymentIdInput').value = response.razorpay_payment_id;
+      triggerInstantGreenPayment(response.razorpay_payment_id);
+      setTimeout(function() {
+        form.submit();
+      }, 1000);
+    },
+    "prefill": {
+      "name": name,
+      "email": email,
+      "contact": phone
+    },
+    "theme": {
+      "color": "#E6A15C"
+    }
+  };
+
+  const rzp1 = new Razorpay(options);
+  rzp1.on('payment.failed', function (response){
+    alert("❌ Payment Failed: " + response.error.description);
+  });
+  rzp1.open();
+}
+
+function handleOrderButtonClick() {
+  const selectedMethod = document.querySelector('input[name="payment_method"]:checked');
+  if (selectedMethod && selectedMethod.value === 'Cash on Delivery') {
+    const form = document.getElementById('checkoutForm');
+    if (form.checkValidity()) {
+      form.submit();
+    } else {
+      form.reportValidity();
+    }
+  } else {
+    openRazorpayCheckout();
+  }
+}
+</script>
+{% endblock %}

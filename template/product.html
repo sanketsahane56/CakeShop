@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cake Shop Catalog | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <!-- Header & Search Bar -->
+  <div style="background: linear-gradient(135deg, #F8F1E7 0%, #FFF 100%); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); margin-bottom: 36px; box-shadow: var(--shadow-sm);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+      <div>
+        <h1 style="font-size: 2.2rem; margin-bottom: 6px;">Artisanal Cake Catalog</h1>
+        <p style="color: var(--color-text-muted);">Explore {{ cakes.count }} handcrafted cakes baked fresh daily</p>
+      </div>
+
+      <!-- Search & Sort Form -->
+      <form action="{% url 'product' %}" method="GET" style="display: flex; gap: 12px; flex-wrap: wrap;">
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        <div style="position: relative;">
+          <input type="text" name="q" value="{{ search_query }}" placeholder="Search cakes, chocolate, fruit..." class="form-input" style="width: 260px; padding-right: 36px;">
+          <i class="fa-solid fa-magnifying-glass" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted);"></i>
+        </div>
+
+        <select name="sort" class="form-select" style="width: 160px;" onchange="this.form.submit()">
+          <option value="default" {% if sort == 'default' %}selected{% endif %}>Sort By: Featured</option>
+          <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+          <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+          <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Most Popular</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Pills Bar -->
+  <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 30px;">
+    <a href="{% url 'product' %}" class="btn btn-sm {% if not selected_category %}btn-secondary{% else %}btn-outline{% endif %}">
+      All Cakes
+    </a>
+    {% for cat in categories %}
+      <a href="{% url 'product' %}?category={{ cat.slug }}" class="btn btn-sm {% if selected_category == cat.slug %}btn-secondary{% else %}btn-outline{% endif %}">
+        {{ cat.name }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid">
+    {% for cake in cakes %}
+      <div class="product-card">
+        {% if cake.discount_price %}
+          <span class="product-badge">SPECIAL OFFER</span>
+        {% endif %}
+
+        <div class="product-image-box">
+          <img src="{% static 'image/' %}{{ cake.image }}" alt="{{ cake.name }}">
+          <button class="btn btn-sm btn-secondary quick-view-btn btn-quickview" data-id="{{ cake.id }}">
+            <i class="fa-solid fa-eye"></i> Quick View
+          </button>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">{{ cake.category.name }}</span>
+          <h3 class="product-title"><a href="{% url 'product_detail' cake.id %}">{{ cake.name }}</a></h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 10px;">Flavor: {{ cake.flavor }}</p>
+
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span>({{ cake.rating }} / 5.0)</span>
+          </div>
+
+          <div class="product-bottom">
+            <div class="price-box">
+              <span class="current-price">₹{% if cake.discount_price %}{{ cake.discount_price }}{% else %}{{ cake.price }}{% endif %}</span>
+              {% if cake.discount_price %}
+                <span class="old-price">₹{{ cake.price }}</span>
+              {% endif %}
+            </div>
+
+            <form action="{% url 'add_to_cart' %}" method="POST" class="ajax-add-cart">
+              {% csrf_token %}
+              <input type="hidden" name="cake_id" value="{{ cake.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="weight" value="0.5 kg">
+              <button type="submit" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-cart-shopping"></i> Add
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #FFF; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🍰</div>
+        <h3>No cakes found matching your search</h3>
+        <p style="color: var(--color-text-muted); margin-bottom: 20px;">Try searching for another flavor or reset category filters.</p>
+        <a href="{% url 'product' %}" class="btn btn-primary">Reset All Filters</a>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

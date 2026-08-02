@@ -1,0 +1,23 @@
+<html>
+    <head>
+    <SCRIPT Language="JavaScript">
+
+    var statBarMsg= "Hello Friends..!!" + " Welcome to The World of JavaScript...!! "
+    
+    function scrollStatBarMsg()
+    
+    {
+    
+    window.status = statBarMsg
+statBarMsg = statBarMsg.substring(1, statBarMsg.length) + statBarMsg.substring(0, 1)
+    
+    setTimeout("scrollStatBarMsg()", 500)
+    
+    }
+    
+    </SCRIPT>
+    
+</head>
+
+    <BODY ONLOAD="scrollStatBarMsg()">
+        </html>

@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+    <script>
+        function display(){
+            window.open("{% url 'index' %}");
+        }
+    </script>
+        
+</head>
+<body>
+    <div class="wrapper">
+        <span class="bg-animate">  </span>      
+        <div class="form-box login">
+            <h2 class="animation">Loging</h2>
+            <form action="#">
+                <div class="input-box animation">
+                    <input type="text" required>
+                    <label>lastname</label>
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div class="input-box animation">
+                    <input type="password" required>
+                    <label>frist name</label>
+                    <i id="p1" class='bx bxs-lock-alt' ></i>
+                </div>
+
+                <div class="wrapper">
+                    <span class="bg-animate">  </span>      
+                    <div class="form-box login">
+                        <form action="#">
+                            <div class="input-box animation">
+                                <input type="text" required>
+                                <label>Username</label>
+                                <i class='bx bxs-user'></i>
+                            </div>
+                            <div class="input-box animation">
+                                <input type="password" required>
+                                <label>Password</label>
+                                <i id="p1" class='bx bxs-lock-alt' ></i>
+                            </div>
+                       <button type="submit" onclick="display()" class="btn animation">LOGIN</button>
+                <div class="logreg-link animation">
+                </div>
+            </form>
+        </div>
+        <div class="info-text login">
+            <h2>!!...Welcome to CS Cake Shop...!!</h2>
+<p>
+    At CS Cake Shop, we are a team of dedicated and passionate
+          bakers on a mission to create unforgettable cake experiences. With our
+          expertise and love for baking, we pour our hearts into crafting the
+          most delicious and visually stunning cakes for every occasion. From
+          elegant wedding cakes to whimsical birthday creations, we believe that
+          every celebration deserves a centerpiece that not only looks
+          incredible but also tastes divine.</p>      </div>
+        
+    </div>
+</body>
+</html>

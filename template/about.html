@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Story & Master Chefs | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <!-- Hero -->
+  <div style="text-align: center; max-width: 750px; margin: 0 auto 50px;">
+    <span style="color: var(--color-accent-hover); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">SINCE 2018</span>
+    <h1 style="font-size: 2.8rem; margin: 10px 0 16px;">Crafting Pure Happiness in Every Single Slice</h1>
+    <p style="color: var(--color-text-muted); font-size: 1.1rem;">
+      From humble beginnings in a small artisanal kitchen to Pune's most beloved cake bakery, SweetCraft is defined by zero-compromise quality, 100% eggless recipes, and genuine passion.
+    </p>
+  </div>
+
+  <!-- Highlights Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-bottom: 60px;">
+    <div style="background: #FFF; padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); text-align: center; box-shadow: var(--shadow-sm);">
+      <div style="font-size: 2.5rem; color: var(--color-accent); margin-bottom: 12px;">🍫</div>
+      <h3 style="font-size: 1.3rem; margin-bottom: 8px;">100% Belgian Chocolate</h3>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">We source authentic 70% dark Belgian cocoa ganache and cocoa butter for rich chocolate intensity.</p>
+    </div>
+
+    <div style="background: #FFF; padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); text-align: center; box-shadow: var(--shadow-sm);">
+      <div style="font-size: 2.5rem; color: var(--color-accent); margin-bottom: 12px;">🌱</div>
+      <h3 style="font-size: 1.3rem; margin-bottom: 8px;">100% Pure Eggless</h3>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">Every single cake, pastry, and cheesecake is prepared in an egg-free sterile kitchen environment.</p>
+    </div>
+
+    <div style="background: #FFF; padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); text-align: center; box-shadow: var(--shadow-sm);">
+      <div style="font-size: 2.5rem; color: var(--color-accent); margin-bottom: 12px;">🚚</div>
+      <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Express Temperature Control</h3>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">Delivered in insulated reefer boxes so your cake arrives chilled, intact, and ready to cut.</p>
+    </div>
+  </div>
+
+  <!-- Master Chefs Team -->
+  <div>
+    <h2 class="section-title">Meet Our Master Pastry Chefs</h2>
+    <p class="section-subtitle">The creative minds and culinary artists behind your favorite cakes</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+      <div style="background: #FFF; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); text-align: center; box-shadow: var(--shadow-sm);">
+        <img src="{% static 'image/belgian_chocolate_cake.png' %}" alt="Chocolate Studio" style="width: 100%; height: 260px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.3rem;">Master Chocolate Studio</h3>
+          <div style="color: var(--color-accent-hover); font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">Signature Belgian Ganache</div>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem;">Crafted with 70% dark cocoa and French whipping cream for unmatched indulgence.</p>
+        </div>
+      </div>
+
+      <div style="background: #FFF; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); text-align: center; box-shadow: var(--shadow-sm);">
+        <img src="{% static 'image/red_velvet_cake.png' %}" alt="Artisan Red Velvet" style="width: 100%; height: 260px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.3rem;">Artisan Red Velvet Workshop</h3>
+          <div style="color: var(--color-accent-hover); font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">100% Eggless Recipe</div>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem;">Soft crimson chiffon layers iced with rich cream cheese frosting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

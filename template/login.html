@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign In | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 0 100px; max-width: 500px;">
+
+  <div style="background: #FFF; padding: 40px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: var(--shadow-lg);">
+    
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div style="font-size: 2.5rem; margin-bottom: 6px;">🎂</div>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Welcome Back</h1>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">Sign in to manage your cake orders and saved address</p>
+    </div>
+
+    <form action="{% url 'login' %}" method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label">Username or Email *</label>
+        <div style="position: relative;">
+          <input type="text" name="username" required class="form-input" placeholder="admin or demo@cakeshop.com" style="padding-left: 40px;">
+          <i class="fa-solid fa-user" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted);"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password *</label>
+        <div style="position: relative;">
+          <input type="password" name="password" required class="form-input" placeholder="••••••••" style="padding-left: 40px;">
+          <i class="fa-solid fa-lock" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted);"></i>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.85rem;">
+        <label><input type="checkbox" checked> Remember me</label>
+        <a href="{% url 'forgot_password' %}" style="color: var(--color-accent-hover); font-weight: 600;">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;">
+        Sign In <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 0.9rem;">
+      Don't have an account? <a href="{% url 'registration' %}" style="color: var(--color-accent-hover); font-weight: 700;">Create Account</a>
+    </div>
+
+    <div style="background: var(--color-vanilla); padding: 12px; border-radius: var(--radius-sm); border: 1px dashed var(--color-accent); margin-top: 20px; text-align: center; font-size: 0.85rem;">
+      💡 Demo User Credentials:<br>
+      Username: <strong>demouser</strong> | Password: <strong>demo123</strong>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

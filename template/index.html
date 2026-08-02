@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SweetCraft Bakery | Fresh Handcrafted Cakes{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div>
+      <span style="background: rgba(230, 161, 92, 0.18); color: var(--color-primary); padding: 6px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; display: inline-block; margin-bottom: 14px;">
+        👩‍🍳 100% EGGLESS & FRESHLY BAKED DAILY
+      </span>
+      <h1 class="hero-title">Baking Your Sweetest Memories Into Reality</h1>
+      <p class="hero-subtitle">
+        Indulge in our luxury range of handcrafted artisanal cakes, infused with pure Belgian chocolate, fresh Alphonso mangoes, and rich French cream cheese.
+      </p>
+      <div class="hero-buttons">
+        <a href="{% url 'product' %}" class="btn btn-primary">
+          <i class="fa-solid fa-cake-candles"></i> Explore All Cakes
+        </a>
+        <a href="{% url 'product' %}?category=birthday-special" class="btn btn-secondary">
+          <i class="fa-solid fa-gift"></i> Order Birthday Cakes
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img src="{% static 'image/belgian_chocolate_cake.png' %}" alt="Featured Cake" class="hero-img">
+      <div class="floating-badge">
+        <div style="font-size: 1.8rem; color: #F5A623;">⭐ 4.9</div>
+        <div>
+          <div style="color: var(--color-primary); font-size: 0.95rem;">Over 10,000+</div>
+          <div style="color: var(--color-text-muted); font-size: 0.8rem; font-weight: 500;">Happy Cake Orders</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="container" style="padding: 40px 0;">
+  <h2 class="section-title">Explore Our Cake Collections</h2>
+  <p class="section-subtitle">Pick the perfect cake tailored for your special celebrations</p>
+
+  <div class="category-grid">
+    {% for cat in categories %}
+      <a href="{% url 'product' %}?category={{ cat.slug }}" class="category-card">
+        <img src="{% static 'image/' %}{{ cat.image|default:'IMG_0747 2.jpg' }}" alt="{{ cat.name }}" class="category-img">
+        <div class="category-name">{{ cat.name }}</div>
+      </a>
+    {% empty %}
+      <div class="category-card"><div class="category-name">Birthday Special</div></div>
+      <div class="category-card"><div class="category-name">Belgian Chocolate</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Featured Cakes Section -->
+<section style="background: rgba(248, 241, 231, 0.5); padding: 60px 0;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px;">
+      <div>
+        <h2 style="font-size: 2.2rem; margin-bottom: 6px;">Chef's Featured Masterpieces</h2>
+        <p style="color: var(--color-text-muted);">Our top-rated signature cakes ordered this week</p>
+      </div>
+      <a href="{% url 'product' %}" class="btn btn-outline btn-sm">View All Catalog <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="products-grid">
+      {% for cake in featured_cakes %}
+        <div class="product-card">
+          {% if cake.discount_price %}
+            <span class="product-badge">SPECIAL OFFER</span>
+          {% endif %}
+
+          <div class="product-image-box">
+            <img src="{% static 'image/' %}{{ cake.image }}" alt="{{ cake.name }}">
+            <button class="btn btn-sm btn-secondary quick-view-btn btn-quickview" data-id="{{ cake.id }}">
+              <i class="fa-solid fa-eye"></i> Quick View
+            </button>
+          </div>
+
+          <div class="product-info">
+            <span class="product-category">{{ cake.category.name }}</span>
+            <h3 class="product-title"><a href="{% url 'product_detail' cake.id %}">{{ cake.name }}</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span>({{ cake.rating }} / 5.0)</span>
+            </div>
+
+            <div class="product-bottom">
+              <div class="price-box">
+                <span class="current-price">₹{% if cake.discount_price %}{{ cake.discount_price }}{% else %}{{ cake.price }}{% endif %}</span>
+                {% if cake.discount_price %}
+                  <span class="old-price">₹{{ cake.price }}</span>
+                {% endif %}
+              </div>
+
+              <form action="{% url 'add_to_cart' %}" method="POST" class="ajax-add-cart">
+                {% csrf_token %}
+                <input type="hidden" name="cake_id" value="{{ cake.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="weight" value="0.5 kg">
+                <button type="submit" class="btn btn-sm btn-primary">
+                  <i class="fa-solid fa-cart-shopping"></i> Add
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Custom Cake Builder Teaser Banner -->
+<section class="container" style="padding: 60px 0;">
+  <div style="background: linear-gradient(135deg, var(--color-primary) 0%, #3D1C0E 100%); color: #FFF; border-radius: var(--radius-lg); padding: 50px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; box-shadow: var(--shadow-lg);">
+    <div>
+      <span style="background: var(--color-accent); color: var(--color-primary); font-weight: 700; padding: 4px 12px; border-radius: var(--radius-full); font-size: 0.85rem;">
+        🎨 INTERACTIVE 3D DESIGNER
+      </span>
+      <h2 style="font-size: 2.6rem; color: #FFF; margin: 16px 0;">Design Your Dream Custom Cake</h2>
+      <p style="color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 26px;">
+        Choose tier counts, cake sponge flavors, cream frosting, edible toppings, and write custom messages in real-time. Calculate prices live and order directly!
+      </p>
+      <a href="{% url 'cake_builder' %}" class="btn btn-primary" style="font-size: 1rem; padding: 14px 28px;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Open Cake Studio Now
+      </a>
+    </div>
+
+    <div style="text-align: center;">
+      <img src="{% static 'image/mango_vanilla_cake.png' %}" alt="Custom Cake Builder" style="border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: rotate(2deg);">
+    </div>
+  </div>
+</section>
+
+<!-- Customer Testimonials -->
+<section class="container" style="padding: 40px 0 80px;">
+  <h2 class="section-title">Loved By Cake Lovers</h2>
+  <p class="section-subtitle">Read genuine feedback from our happy customers across Pune</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+    {% for rev in reviews %}
+      <div style="background: #FFF; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <div style="color: #F5A623; font-size: 1.1rem; margin-bottom: 10px;">★★★★★</div>
+        <p style="font-style: italic; color: var(--color-text-dark); margin-bottom: 16px;">"{{ rev.comment }}"</p>
+        <div style="font-weight: 700; color: var(--color-primary);">— {{ rev.user.first_name|default:rev.user.username }}</div>
+      </div>
+    {% empty %}
+      <div style="background: #FFF; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+        <div style="color: #F5A623;">★★★★★</div>
+        <p style="font-style: italic;">"The Belgian Chocolate Truffle cake was out of this world! Fresh, soft, and delivered right on time."</p>
+        <div style="font-weight: 700;">— Ananya Deshmukh</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

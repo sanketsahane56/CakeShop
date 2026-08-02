@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Account | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 0 100px; max-width: 540px;">
+
+  <div style="background: #FFF; padding: 40px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: var(--shadow-lg);">
+    
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div style="font-size: 2.5rem; margin-bottom: 6px;">✨</div>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">Join SweetCraft Family</h1>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">Unlock instant order tracking and special birthday cake discounts</p>
+    </div>
+
+    <form action="{% url 'registration' %}" method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" name="full_name" required class="form-input" placeholder="e.g. Aarav Sharma">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label">Choose Username *</label>
+          <input type="text" name="username" required class="form-input" placeholder="aarav99">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" name="email" required class="form-input" placeholder="aarav@example.com">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" name="password" required class="form-input" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password *</label>
+          <input type="password" name="confirm_password" required class="form-input" placeholder="••••••••">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem; margin-top: 10px;">
+        Create Account 🎉
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 0.9rem;">
+      Already have an account? <a href="{% url 'login' %}" style="color: var(--color-accent-hover); font-weight: 700;">Sign In Instead</a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

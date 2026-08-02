@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Custom Cake Studio 🎨 | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <div style="text-align: center; margin-bottom: 40px;">
+    <h1 style="font-size: 2.6rem; margin-bottom: 10px;">Interactive Custom Cake Studio</h1>
+    <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">
+      Customize every layer, flavor, frosting, and topping of your cake in real time. Watch your cake take shape below!
+    </p>
+  </div>
+
+  <div class="builder-layout">
+    <!-- Live Preview Canvas Stage -->
+    <div class="builder-preview-card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 16px;">Live Cake Visualizer</h3>
+      
+      <div class="cake-stage" id="cakeStagePreview">
+        <!-- Tiers rendered by main.js dynamically -->
+        <div class="cake-tier tier-1">Layer 1</div>
+      </div>
+
+      <div style="background: var(--color-vanilla); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-top: 20px;">
+        <div style="font-size: 0.9rem; color: var(--color-text-muted);">Estimated Price</div>
+        <div id="builderEstimatedPrice" style="font-size: 2.2rem; font-weight: 800; color: var(--color-primary);">₹500</div>
+        <div style="font-size: 0.8rem; color: var(--color-success); font-weight: 600;">Includes custom message & luxury box packaging</div>
+      </div>
+    </div>
+
+    <!-- Builder Form Options -->
+    <div class="builder-controls">
+      <form action="{% url 'cake_builder' %}" method="POST" id="customCakeForm">
+        {% csrf_token %}
+
+        <!-- 1. Select Tier Count -->
+        <div class="control-group">
+          <label class="control-label">1. Choose Number of Tiers</label>
+          <div class="options-grid">
+            <label class="option-btn selected">
+              <input type="radio" name="tiers" value="1" class="tier-select" checked style="display: none;">
+              🎂 1 Tier (1 kg)
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="tiers" value="2" class="tier-select" style="display: none;">
+              🎂🎂 2 Tiers (2 kg)
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="tiers" value="3" class="tier-select" style="display: none;">
+              👑 3 Tiers (3.5 kg)
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. Sponge Flavor -->
+        <div class="control-group">
+          <label class="control-label">2. Select Sponge Flavor</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <label class="option-btn selected">
+              <input type="radio" name="flavor" value="Belgian Dark Chocolate" class="flavor-select" checked style="display: none;">
+              🍫 Belgian Dark Chocolate
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="flavor" value="Red Velvet Cheese" class="flavor-select" style="display: none;">
+              ❤️ Red Velvet Cheese
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="flavor" value="Alphonso Mango" class="flavor-select" style="display: none;">
+              🥭 Alphonso Mango
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="flavor" value="Wild Strawberry" class="flavor-select" style="display: none;">
+              🍓 Wild Strawberry
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="flavor" value="Madagascar Vanilla" class="flavor-select" style="display: none;">
+              🌼 Madagascar Vanilla
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="flavor" value="Butterscotch Praline" class="flavor-select" style="display: none;">
+              🍯 Butterscotch Praline
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Frosting Cream -->
+        <div class="control-group">
+          <label class="control-label">3. Outer Frosting & Cream</label>
+          <div class="options-grid">
+            <label class="option-btn selected">
+              <input type="radio" name="frosting" value="Silk Buttercream" class="frosting-select" checked style="display: none;">
+              Silk Buttercream
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="frosting" value="Dark Chocolate Ganache" class="frosting-select" style="display: none;">
+              Dark Ganache
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="frosting" value="Cream Cheese" class="frosting-select" style="display: none;">
+              Cream Cheese
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Extra Toppings -->
+        <div class="control-group">
+          <label class="control-label">4. Gourmet Toppings & Garnishes</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <label><input type="checkbox" name="toppings" value="Ferrero Rocher"> 🌰 Ferrero Rocher Balls</label>
+            <label><input type="checkbox" name="toppings" value="Fresh Berries"> 🍓 Fresh Berry Mix</label>
+            <label><input type="checkbox" name="toppings" value="Gold Leaf Accents"> ✨ 24k Gold Leaf Accents</label>
+            <label><input type="checkbox" name="toppings" value="Macarons"> 🧁 French Macarons</label>
+          </div>
+        </div>
+
+        <!-- 5. Custom Text on Cake -->
+        <div class="form-group">
+          <label class="form-label">5. Custom Message Written on Cake</label>
+          <input type="text" name="custom_message" placeholder="e.g. Happy Birthday Aarav! ❤️" class="form-input" maxlength="60">
+        </div>
+
+        <!-- 6. Delivery Contact -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">Preferred Date</label>
+            <input type="date" name="delivery_date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Phone</label>
+            <input type="text" name="contact_phone" placeholder="+91 98765 43210" class="form-input">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1.1rem; margin-top: 10px;">
+          <i class="fa-solid fa-cart-plus"></i> Add Custom Creation To Basket
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,447 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    
+  </head>
+  <body>
+    <header class="header">
+        <div class="logoContent">
+            <a href="#" class="logo"><img src="https://i.pinimg.com/736x/e1/05/cc/e105ccdc2dd08f9271a18ed4173a958c.jpg" alt=""></a>
+            <h1 class="logoName">CS cake Shop </h1>
+        </div>
+
+        <nav class="navbar">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'product' %}">Product</a>
+            <a href="{% url 'mothers' %}">Mother's Special</a>
+            <a href="{% url 'review' %}">Reviews</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+        </nav>
+
+        <div class="icon">
+            <i class="fas fa-search" id="search"></i>
+            <i class="fas fa-bars" id="menu-bar"></i>
+        </div>
+
+        <div class="search">
+            <input type="search" placeholder="search...">
+        </div>
+          </div>
+          </div>
+          </div>
+
+        
+
+        <div class="search">
+            <input type="search" placeholder="search...">
+        </div>
+        
+    </header>
+    <section class="home" id="home">
+
+        <div class="homeContent">
+            <h2>Delicious Cake for Everyone </h2>
+            <p><b>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum excepturi doloribus, fuga quod deserunt
+                recusandae?</b></p>
+            <div class="home-btn">
+                <a href="product.html"><button>see more</button></a>
+                
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- home section end here  -->
+
+    <!-- product section start here  -->
+    
+     <div class="sanket">
+    <section class="product" id="product">
+        <div class="heading">
+            <h2>Our Exclusive Products</h2>
+        </div>
+        <div class="swiper product-row">
+            <div class="swiper-wrapper">
+                
+                <div class="swiper-slide box">
+                    <div class="img">
+                        <img src="https://img.taste.com.au/N_rHhZdq/taste/2016/11/decadent-nutella-and-hazelnut-ice-cream-cake-110467-1.jpeg" alt="" style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>Chocolate cake</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹500.00</h5>
+                        
+                        <div class="orderNow">
+                            <button>Buy Now </button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    
+                    <div class="img">
+                        <img src="https://www.southernliving.com/thmb/IHqekUubP7K0tna2UZ--2wvxvEU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/EasterEggCake_03092-1-2000-c7fad1d52fe84b45afef1c830fabea00.jpg" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>use egg cake</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹250.00</h5>
+                        <div class="orderNow">
+                            <button>Buy Now </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <div class="img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiTcLO4y01zWv1EORdDFcRBYgw4Mz1GooeiA&s" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>veg cake</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹400.00</h5>
+                        <div class="orderNow">
+                            <button>Buy Now </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <div class="img">
+                        <img src="https://www.marthastewart.com/thmb/O4Sb9mCXQoL6TMh5YvuxwYaYCLY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/triple-ice-cream-cake-chocolate-martha-bakes-se10-4831-v2-d113213-horiz-a4e130b8515a424c945cb81bf64af1f0.jpg" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>Chocolate</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹750.00</h5>
+                        <div class="orderNow">
+                            <button>Buy Now </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="swiper product-row">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide box">
+                  
+                    <div class="img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMAe24hrpZxE-sDFsSPLLwmHQJ5oQtlegXog&s" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>Chocolate cake</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹550.00</h5>
+                        <div class="orderNow">
+                            <button>Buy Now </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <div class="img">
+                        
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmKPc8OPMaG3bGS2t35lyDUxQE5xTaUC41Pg&s" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>weg cake</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹200.00</h5>
+                        <div class="orderNow">
+                            <button>Buy Now </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    
+                    <div class="img">
+                        <img src="https://b.zmtcdn.com/data/dish_photos/c5f/ee913d6fdf4fa3c14a16ce2f35706c5f.jpg?fit=around%7C200%3A200&crop=200%3A200%3B%2A%2C%2A" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>Chocolate ice cake</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹600.00</h5>
+                        <div class="orderNow">
+                            <button>Buy Now</button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <h1></h1>
+                    <div class="img">
+                        <img src="https://img.delicious.com.au/QlBFsXCd/del/2023/11/rocky-road-chocolate-cake-202918-1.jpg" alt=""style="height: 200px;width: 350px;">
+                    </div>
+                    <div class="product-content">
+                        <h3>Chocolate simple</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa adipisci reiciendis assumenda.
+                        </p>
+                        <div class="menu-right">
+                            <h5>₹350</h5>
+                       
+                        <div class="orderNow">
+                            <button>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+    </div>
+
+    <!-- product section end here  -->
+
+    <!-- blogs section start here  -->
+    <section class="blogs" id="blogs">
+
+        <div class=" swiper blogs-row">
+            <div class="swiper-wrapper">
+                <div class=" swiper-slide box">
+                    <div class="img">
+                        <img src="https://i.pinimg.com/originals/e5/2f/c5/e52fc5b5db3070c8e9b775897f3b00de.jpg" alt="">
+                    </div>
+                    <div class="content">
+                        <h3>Caramel Bourbon Vanilla Cupcakes </h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eligendi dolorum voluptatum
+                            corporis accusamus aperiam fugiat tempora blanditiis labore dolor aliquid maxime nobis
+                            laborum sed soluta voluptatibus aspernatur natus, dicta quisquam.</p>
+                        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Totam ab ullam reiciendis sint
+                            eaque at.</p>
+                        <a href="#blogs" class="btn">learn more</a>
+                        <h3>₹850</h3>
+                        <div class="orderNow">
+                            <button>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class=" swiper-slide box">
+                    <div class="img">
+                        <img src="https://m.media-amazon.com/images/I/71dc0KYWZ6L.jpg" alt="">
+                    </div>
+                    <div class="content">
+                        <h3>Caramel Bourbon Vanilla Cupcakes </h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eligendi dolorum voluptatum
+                            corporis accusamus aperiam fugiat tempora blanditiis labore dolor aliquid maxime nobis
+                            laborum sed soluta voluptatibus aspernatur natus, dicta quisquam.</p>
+                        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Totam ab ullam reiciendis sint
+                            eaque at.</p>
+                        <a href="#blogs" class="btn">learn more</a>
+                        <h3>₹750</h3>
+                        
+                        <div class="orderNow">
+                            <button>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class=" swiper-slide box">
+                    <div class="img">
+                        <img src="https://floristchennai.com/cdn/shop/products/Shark-fondant-cake.jpg?v=1681282623" alt="">
+                    </div>
+                    <div class="content">
+                        <h3>Caramel Bourbon Vanilla Cupcakes </h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eligendi dolorum voluptatum
+                            corporis accusamus aperiam fugiat tempora blanditiis labore dolor aliquid maxime nobis
+                            laborum sed soluta voluptatibus aspernatur natus, dicta quisquam.</p>
+                        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Totam ab ullam reiciendis sint
+                            eaque at.</p>
+                        <a href="#blogs" class="btn">learn more</a>
+                        <h3>₹1500</h3>
+
+                        <div class="orderNow">
+                            <button>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+
+
+        </div>
+    </section>
+
+    <!-- blogs section ends here  -->
+
+    <!-- newsletter section start here  -->
+
+    <section class="newsletter">
+        <form action="">
+            <h3>subscribe for latest update</h3>
+            <input type="email" name="" placeholder="enter your email" id="" class="box">
+            <input type="button" value="subscribe" class="box2">
+        </form>
+    </section>
+    <!-- newsletter section ends here  -->
+
+    <!-- review section start here  -->
+    <section class="review" id="review">
+        <div class="heading">
+            <h2>Cake shop owner</h2>
+        </div>
+
+
+        <div class=" swiper review-row">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide box">
+                    <div class="client-review">
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Provident, perferendis architecto
+                            quasi eveniet aliquam sed?</p>
+                    </div>
+                    <div class="client-info">
+                        <div class="img">
+                            <img src="{% static 'image/WhatsApp Image 2024-06-19 at 16.08.02_cd26aefe.jpg' %}" alt="">
+                        </div>
+                        <div class="clientDetailed">
+                            <h3>Sanket Sahane</h3>
+                            <p> Nashik Branch</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <div class="client-review">
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Provident, perferendis architecto
+                            quasi eveniet aliquam sed?</p>
+                    </div>
+                    <div class="client-info">
+                        <div class="img">
+                            <img src="{% static 'image/IMG_20231124_185222_595.jpg' %}" alt="">
+                        </div>
+                        <div class="clientDetailed">
+                            <h3>Vishal Parmeshware</h3>
+                            <p>Akole Branch</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <div class="client-review">
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Provident, perferendis architecto
+                            quasi eveniet aliquam sed?</p>
+                    </div>
+                    <div class="client-info">
+                        <div class="img">
+                            <img src="{% static 'image/WhatsApp Image 2024-06-23 at 14.38.07_278c21db.jpg' %}" alt="">
+                        </div>
+                        <div class="clientDetailed">
+                            <h3>Yogita Deore</h3>
+                            <p>Sangamner Branch</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide box">
+                    <div class="client-review">
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Provident, perferendis architecto
+                            quasi eveniet aliquam sed?</p>
+                    </div>
+                    <div class="client-info">
+                        <div class="img">
+                            <img src="{% static 'image/IMG_20240623_144211.jpg' %}" alt="">
+                        </div>
+                        <div class="clientDetailed">
+                            <h3>Chanchal Patel</h3>
+                            <p>Sinnar Branch</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+
+            </div>
+        </div>
+    </section>
+    <!-- review section ends here  -->
+
+    <!-- footer section start here  -->
+
+    <footer class="footer" id="contact">
+        <div class="box-container">
+            <div class="mainBox">
+                <div class="content">
+                    <a href="#"><img src="images/logo.png" alt=""></a>
+                    <h1 class="logoName"> CS Cake Shop </h1>
+                </div>
+
+                <p>Cake factory Live Cake shop, bus stand, Matoshri medical, near Agasti milk parlour, Akole, Maharashtra 422601</p>
+
+            </div>
+            <div class="box">
+                <h3>Quick link</h3>
+                <a href="{% url 'index' %}"> <i class="fas fa-arrow-right"></i>Home</a>
+                <a href="{% url 'product' %}"> <i class="fas fa-arrow-right"></i>product</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>blogs</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>review</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>contact</a>
+
+            </div>
+            <div class="box">
+                <h3>Extra link</h3>
+                <a href="#"> <i class="fas fa-arrow-right"></i>Account info</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>order item</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>privacy policy</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>payment method</a>
+                <a href="#"> <i class="fas fa-arrow-right"></i>our  services</a>
+            </div>
+            <div class="box">
+                <h3>Contact Info</h3>
+                <a href="#"> <i class="fas fa-phone"></i>+91 8263905159</a>
+                <a href="https://mail.google.com/mail/u/0/#sent"> <i class="fas fa-envelope"></i>sanketsahane56@gmail.com</a>
+
+            </div>
+
+        </div>
+        <div class="share">
+            <a href="https://www.facebook.com/profile.php?id=100090473426634&mibextid=ZbWKwL" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="https://www.instagram.com/sanket_sahane.9021?igsh=MWE5NXUzcXFrdXZ3" class="fab fa-instagram"></a>
+            <a href="https://x.com/onkar_talekar23?t=USuDq2ZwKdsTp2SWiHTCkQ&s=08" class="fab fa-telegram"></a>
+            <a href="https://www.snapchat.com/add/sanket_sahane90?share_id=m1TnlBi88D4&locale=en-IN" class="fab fa-snapchat"></a>
+        </div>
+        <div class="credit">
+            created by <span>Mr.Sanket Sahane Designer </span> |all rights reserved !
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+    <!-- swiper js link  -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- custom js file  -->
+</body>
+</html>

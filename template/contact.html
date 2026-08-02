@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact & Bakery Store Location | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <div style="text-align: center; margin-bottom: 40px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 8px;">We'd Love To Hear From You</h1>
+    <p style="color: var(--color-text-muted);">Have questions about custom cake orders or bulk party catering? Drop us a line!</p>
+  </div>
+
+  <div class="builder-layout" style="grid-template-columns: 1fr 1.2fr;">
+    
+    <!-- Contact Info Cards -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="background: #FFF; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); display: flex; gap: 16px; align-items: flex-start; box-shadow: var(--shadow-sm);">
+        <div style="width: 48px; height: 48px; background: rgba(230,161,92,0.15); color: var(--color-primary); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 4px;">Bakery Flagship Store</h4>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem;">104 Bakery Avenue, Opposite Sunshine Plaza, MG Road, Pune, Maharashtra 411001</p>
+        </div>
+      </div>
+
+      <div style="background: #FFF; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); display: flex; gap: 16px; align-items: flex-start; box-shadow: var(--shadow-sm);">
+        <div style="width: 48px; height: 48px; background: rgba(230,161,92,0.15); color: var(--color-primary); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+        <div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 4px;">Call / WhatsApp Orders</h4>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem;">+91 98765 43210 / 020 2543 9988</p>
+        </div>
+      </div>
+
+      <div style="background: #FFF; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); display: flex; gap: 16px; align-items: flex-start; box-shadow: var(--shadow-sm);">
+        <div style="width: 48px; height: 48px; background: rgba(230,161,92,0.15); color: var(--color-primary); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 4px;">Email Support</h4>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem;">orders@sweetcraftbakery.com</p>
+        </div>
+      </div>
+
+      <!-- Map Frame -->
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); height: 220px;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.250085790403!2d73.8567437!3d18.5204303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c069eb85750d%3A0x86c12b7f0352ef2e!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div style="background: #FFF; padding: 36px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+      <h3 style="font-size: 1.4rem; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+        Send Us A Direct Message
+      </h3>
+
+      <form action="{% url 'contact' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label class="form-label">Your Name *</label>
+          <input type="text" name="name" required class="form-input" placeholder="e.g. Priyanshu Mehta">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Email *</label>
+          <input type="email" name="email" required class="form-input" placeholder="priyanshu@example.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subject *</label>
+          <input type="text" name="subject" required class="form-input" placeholder="e.g. Wedding Cake Inquiry / Feedback">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Message *</label>
+          <textarea name="message" rows="4" required class="form-textarea" placeholder="Tell us details about your event, date, or questions..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+          <i class="fa-solid fa-paper-plane"></i> Submit Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

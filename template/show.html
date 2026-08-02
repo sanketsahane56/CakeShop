@@ -1,0 +1,19 @@
+{% extends 'navbar.html' %}
+
+<table class="table">
+    <th>name</th>
+    <th>deparment</th>
+    <th>desigation</th>
+    <th>salary</th>
+    <th>action</th>
+<tr>
+    <td>{{i.name}}</td>
+    <td>{{i.deparment}}</td>
+    <td>{{i.desigation}}</td>
+    <td>{{i.salary}}</td>
+    <td><a href="{% url 'delete' i.id %}" class="btn.btn-danger">delete</a></td>
+        <a href="{% url 'update' i.id%}" class="btn btn-success">update</a></tr>
+</tr>
+.
+
+</table>

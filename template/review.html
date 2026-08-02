@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Customer Reviews & Ratings ⭐ | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <div style="text-align: center; margin-bottom: 40px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 8px;">Customer Ratings & Reviews</h1>
+    <p style="color: var(--color-text-muted);">See what sweet experiences our customers have shared</p>
+  </div>
+
+  <div class="builder-layout" style="grid-template-columns: 1fr 2fr;">
+    
+    <!-- Left Column: Rating Breakdown & Write Review -->
+    <div>
+      <!-- Rating Summary Box -->
+      <div style="background: #FFF; padding: 26px; border-radius: var(--radius-md); border: 1px solid var(--color-border); text-align: center; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+        <div style="font-size: 3.2rem; font-weight: 800; color: var(--color-primary); line-height: 1;">{{ avg_rating }}</div>
+        <div style="color: #F5A623; font-size: 1.3rem; margin: 8px 0;">★★★★★</div>
+        <div style="color: var(--color-text-muted); font-size: 0.9rem;">Based on {{ total_reviews }} customer reviews</div>
+      </div>
+
+      <!-- Write Review Card -->
+      <div style="background: #FFF; padding: 26px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <h3 style="font-size: 1.2rem; margin-bottom: 16px;">Write A Review</h3>
+
+        {% if user.is_authenticated %}
+          <form action="{% url 'review' %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+              <label class="form-label">Select Your Rating</label>
+              <select name="rating" class="form-select">
+                <option value="5">⭐⭐⭐⭐⭐ (5 - Exceptional)</option>
+                <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+                <option value="3">⭐⭐⭐ (3 - Average)</option>
+                <option value="2">⭐⭐ (2 - Below Expectation)</option>
+                <option value="1">⭐ (1 - Disappointed)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Review Comment</label>
+              <textarea name="comment" rows="4" required class="form-textarea" placeholder="Describe taste, freshness, delivery experience..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Submit Review ⭐
+            </button>
+          </form>
+        {% else %}
+          <div style="text-align: center; padding: 20px 0;">
+            <p style="color: var(--color-text-muted); margin-bottom: 14px;">Please log in to submit your feedback.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Log In Now</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right Column: Reviews List -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      {% for rev in reviews %}
+        <div style="background: #FFF; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div style="font-weight: 700; color: var(--color-primary); font-size: 1.05rem;">
+              👤 {{ rev.user.first_name|default:rev.user.username }}
+            </div>
+            <div style="font-size: 0.8rem; color: var(--color-text-muted);">
+              {{ rev.created_at|date:"M d, Y" }}
+            </div>
+          </div>
+
+          <div style="color: #F5A623; font-size: 1rem; margin-bottom: 8px;">
+            {% if rev.rating == 5 %}★★★★★
+            {% elif rev.rating == 4 %}★★★★☆
+            {% elif rev.rating == 3 %}★★★☆☆
+            {% else %}★★☆☆☆{% endif %}
+          </div>
+
+          <p style="color: var(--color-text-dark); line-height: 1.5;">"{{ rev.comment }}"</p>
+        </div>
+      {% empty %}
+        <div style="background: #FFF; padding: 40px; text-align: center; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+          <p>No reviews submitted yet. Be the first to review!</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

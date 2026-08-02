@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Account & Orders | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px;">
+    <div>
+      <h1 style="font-size: 2.2rem; margin-bottom: 4px;">My Account Dashboard</h1>
+      <p style="color: var(--color-text-muted);">Manage your personal address and view past cake orders</p>
+    </div>
+    <a href="{% url 'logout' %}" class="btn btn-outline btn-sm">
+      <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+    </a>
+  </div>
+
+  <div class="builder-layout" style="grid-template-columns: 1fr 1.6fr;">
+    
+    <!-- Profile Info Form -->
+    <div style="background: #FFF; padding: 28px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+      <h3 style="font-size: 1.3rem; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+        Personal Information
+      </h3>
+
+      <form action="{% url 'profile' %}" method="POST">
+        {% csrf_token %}
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" name="first_name" value="{{ user.first_name }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" value="{{ user.last_name }}" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" value="{{ user.email }}" class="form-input">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Contact Phone</label>
+            <input type="text" name="contact" value="{{ profile.phone|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Birthday</label>
+            <input type="date" name="birthday" value="{{ profile.birthday|date:'Y-m-d' }}" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Default Shipping Address</label>
+          <textarea name="address" rows="3" class="form-textarea">{{ profile.address|default:'' }}</textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input type="text" name="city" value="{{ profile.city|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">State</label>
+            <input type="text" name="state" value="{{ profile.state|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pincode</label>
+            <input type="text" name="pincode" value="{{ profile.pincode|default:'' }}" class="form-input">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+          Save Profile Updates
+        </button>
+      </form>
+    </div>
+
+    <!-- Past Order History -->
+    <div style="background: #FFF; padding: 28px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+      <h3 style="font-size: 1.3rem; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+        Past Cake Orders History
+      </h3>
+
+      {% if orders %}
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          {% for ord in orders %}
+            <div style="border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 18px; background: var(--color-vanilla);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <strong style="font-size: 1.1rem; color: var(--color-primary);">#{{ ord.order_id }}</strong>
+                  <span style="font-size: 0.8rem; color: var(--color-text-muted); margin-left: 8px;">{{ ord.created_at|date:"M d, Y" }}</span>
+                </div>
+                <span style="background: var(--color-warning-bg); color: var(--color-warning); font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full);">
+                  ● {{ ord.order_status }}
+                </span>
+              </div>
+
+              <div style="font-size: 0.9rem; color: var(--color-text-dark); margin-bottom: 10px;">
+                {{ ord.cake_summary }}
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--color-border); padding-top: 10px; font-size: 0.9rem;">
+                <div>Payment: <strong>{{ ord.payment_method }} ({{ ord.payment_status }})</strong></div>
+                <div style="font-size: 1.1rem; font-weight: 800; color: var(--color-primary);">₹{{ ord.total_amount }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align: center; padding: 40px 20px;">
+          <div style="font-size: 2.5rem; margin-bottom: 10px;">🎂</div>
+          <p style="color: var(--color-text-muted); margin-bottom: 14px;">No past orders found in your account.</p>
+          <a href="{% url 'product' %}" class="btn btn-primary btn-sm">Order Your First Cake</a>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

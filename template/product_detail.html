@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ cake.name }} - Order Online | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <!-- Breadcrumb navigation -->
+  <nav style="margin-bottom: 24px; font-size: 0.9rem; color: var(--color-text-muted);">
+    <a href="{% url 'index' %}">Home</a> &nbsp;/&nbsp;
+    <a href="{% url 'product' %}">Cakes</a> &nbsp;/&nbsp;
+    <a href="{% url 'product' %}?category={{ cake.category.slug }}">{{ cake.category.name }}</a> &nbsp;/&nbsp;
+    <span style="color: var(--color-text-main); font-weight: 600;">{{ cake.name }}</span>
+  </nav>
+
+  <div class="product-detail-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+    
+    <!-- Left Column: Image Gallery & Badges -->
+    <div>
+      <div style="position: relative; background: #FFF; padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <img id="mainCakeImg" src="{% static 'image/' %}{{ cake.image }}" alt="{{ cake.name }}" style="width: 100%; height: 420px; object-fit: cover; border-radius: var(--radius-md);">
+        
+        <span style="position: absolute; top: 26px; left: 26px; background: #27ae60; color: #FFF; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full);">
+          🌱 100% Fresh & Eggless Available
+        </span>
+
+        {% if cake.discount_price %}
+          <span style="position: absolute; top: 26px; right: 26px; background: var(--color-rose); color: #FFF; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full);">
+            SAVE ₹{{ cake.discount_amount }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Trust Badges -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; text-align: center;">
+        <div style="background: #FFF; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+          <i class="fa-solid fa-truck-fast" style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 4px;"></i>
+          <div style="font-size: 0.8rem; font-weight: 600;">2-Hour Express</div>
+          <div style="font-size: 0.7rem; color: var(--color-text-muted);">Same day delivery</div>
+        </div>
+        <div style="background: #FFF; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+          <i class="fa-solid fa-shield-heart" style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 4px;"></i>
+          <div style="font-size: 0.8rem; font-weight: 600;">Freshness Guarantee</div>
+          <div style="font-size: 0.7rem; color: var(--color-text-muted);">Baked fresh daily</div>
+        </div>
+        <div style="background: #FFF; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+          <i class="fa-solid fa-box-open" style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 4px;"></i>
+          <div style="font-size: 0.8rem; font-weight: 600;">Safe Packaging</div>
+          <div style="font-size: 0.7rem; color: var(--color-text-muted);">Temperature controlled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Cake Options & Order Form -->
+    <div style="background: #FFF; padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+      
+      <span style="font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); font-weight: 700; letter-spacing: 1px;">
+        {{ cake.category.name }}
+      </span>
+
+      <h1 style="font-size: 2rem; margin: 6px 0 12px; color: var(--color-primary);">{{ cake.name }}</h1>
+
+      <!-- Rating & Reviews -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <div style="background: #27ae60; color: #FFF; font-weight: 700; font-size: 0.85rem; padding: 2px 8px; border-radius: 4px;">
+          ★ {{ cake.rating }}
+        </div>
+        <span style="color: var(--color-text-muted); font-size: 0.9rem;">({{ cake.reviews_count }} verified buyer reviews)</span>
+      </div>
+
+      <!-- Price Section -->
+      <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px dashed var(--color-border);">
+        <span style="font-size: 2.2rem; font-weight: 800; color: var(--color-primary);" id="displayPrice">
+          ₹{% if cake.discount_price %}{{ cake.discount_price }}{% else %}{{ cake.price }}{% endif %}
+        </span>
+        {% if cake.discount_price %}
+          <span style="font-size: 1.2rem; color: var(--color-text-muted); text-decoration: line-through;" id="displayOldPrice">
+            ₹{{ cake.price }}
+          </span>
+        {% endif %}
+        <span style="font-size: 0.85rem; color: #27ae60; font-weight: 600;">(Inclusive of all taxes)</span>
+      </div>
+
+      <!-- Order Customization Form -->
+      <form action="{% url 'add_to_cart' %}" method="POST" id="cakeOrderForm">
+        {% csrf_token %}
+        <input type="hidden" name="cake_id" value="{{ cake.id }}">
+        
+        <!-- 1. Select Weight Option -->
+        <div style="margin-bottom: 20px;">
+          <label style="font-weight: 700; font-size: 0.95rem; display: block; margin-bottom: 8px;">
+            1. Select Weight:
+          </label>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <label class="weight-chip-label" style="cursor: pointer;">
+              <input type="radio" name="weight" value="0.5 kg" data-multiplier="1.0" checked style="display: none;" onchange="updateCalculatedPrice(1.0)">
+              <div class="weight-chip active-chip" style="padding: 10px 18px; border: 2px solid var(--color-primary); border-radius: var(--radius-md); text-align: center;">
+                <div style="font-weight: 700;">0.5 kg</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Serves 4-6</div>
+              </div>
+            </label>
+
+            <label class="weight-chip-label" style="cursor: pointer;">
+              <input type="radio" name="weight" value="1.0 kg" data-multiplier="1.8" style="display: none;" onchange="updateCalculatedPrice(1.8)">
+              <div class="weight-chip" style="padding: 10px 18px; border: 2px solid var(--color-border); border-radius: var(--radius-md); text-align: center;">
+                <div style="font-weight: 700;">1.0 kg</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Serves 8-10</div>
+              </div>
+            </label>
+
+            <label class="weight-chip-label" style="cursor: pointer;">
+              <input type="radio" name="weight" value="1.5 kg" data-multiplier="2.6" style="display: none;" onchange="updateCalculatedPrice(2.6)">
+              <div class="weight-chip" style="padding: 10px 18px; border: 2px solid var(--color-border); border-radius: var(--radius-md); text-align: center;">
+                <div style="font-weight: 700;">1.5 kg</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Serves 12-14</div>
+              </div>
+            </label>
+
+            <label class="weight-chip-label" style="cursor: pointer;">
+              <input type="radio" name="weight" value="2.0 kg" data-multiplier="3.4" style="display: none;" onchange="updateCalculatedPrice(3.4)">
+              <div class="weight-chip" style="padding: 10px 18px; border: 2px solid var(--color-border); border-radius: var(--radius-md); text-align: center;">
+                <div style="font-weight: 700;">2.0 kg</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Serves 16-20</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. Message on Cake -->
+        <div style="margin-bottom: 20px;">
+          <label style="font-weight: 700; font-size: 0.95rem; display: block; margin-bottom: 6px;">
+            2. Message on Cake (Optional):
+          </label>
+          <input type="text" name="cake_message" placeholder="e.g. Happy Birthday Rahul! 🎂" class="form-input" style="width: 100%; border-radius: var(--radius-sm);" maxlength="35">
+          <small style="color: var(--color-text-muted); font-size: 0.75rem;">Max 35 characters. Written neatly on top of the cake cream.</small>
+        </div>
+
+        <!-- 3. Delivery Date & Time Slot -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+          <div>
+            <label style="font-weight: 700; font-size: 0.95rem; display: block; margin-bottom: 6px;">
+              3. Delivery Date:
+            </label>
+            <input type="date" name="delivery_date" class="form-input" style="width: 100%; border-radius: var(--radius-sm);" required>
+          </div>
+
+          <div>
+            <label style="font-weight: 700; font-size: 0.95rem; display: block; margin-bottom: 6px;">
+              Delivery Time Slot:
+            </label>
+            <select name="delivery_time" class="form-select" style="width: 100%; border-radius: var(--radius-sm);">
+              <option value="Standard (10 AM - 2 PM)">Standard (10 AM - 2 PM)</option>
+              <option value="Evening (3 PM - 7 PM)" selected>Evening (3 PM - 7 PM)</option>
+              <option value="Express 2-Hour Delivery">Express (Within 2 Hours)</option>
+              <option value="Midnight Delivery (11 PM - 12 AM)">Midnight (11 PM - 12 AM)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4. Eggless Checkbox & Quantity -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding: 12px 16px; background: #F8F1E7; border-radius: var(--radius-md);">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+            <input type="checkbox" name="is_eggless" value="true" checked style="width: 18px; height: 18px; accent-color: #27ae60;">
+            🌱 Make 100% Eggless (No extra charge)
+          </label>
+
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 600; font-size: 0.9rem;">Qty:</span>
+            <select name="quantity" class="form-select" style="width: 70px; padding: 4px 8px;">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <button type="submit" class="btn btn-primary" style="padding: 14px; width: 100%;">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Basket
+          </button>
+          
+          <button type="submit" name="buy_now" value="true" class="btn btn-secondary" style="padding: 14px; width: 100%;">
+            <i class="fa-solid fa-bolt"></i> Order Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cake Details & Flavor Description -->
+  <div style="margin-top: 50px; background: #FFF; padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+    <h3 style="font-size: 1.4rem; margin-bottom: 14px; color: var(--color-primary);">About {{ cake.name }}</h3>
+    <p style="font-size: 1.05rem; line-height: 1.7; color: var(--color-text-main); margin-bottom: 20px;">
+      {{ cake.description }}
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; border-top: 1px solid var(--color-border); padding-top: 20px;">
+      <div>
+        <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">🍰 Key Flavor Notes</strong>
+        <span style="color: var(--color-text-muted);">{{ cake.flavor }} with rich cream layers</span>
+      </div>
+      <div>
+        <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">❄️ Storage Instructions</strong>
+        <span style="color: var(--color-text-muted);">Keep refrigerated below 5°C. Best consumed within 48 hours.</span>
+      </div>
+      <div>
+        <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">🎁 Complimentary Accessories</strong>
+        <span style="color: var(--color-text-muted);">Includes 1x Candle, 1x Cake Knife & Greeting Tag</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Cakes Section -->
+  {% if related_cakes %}
+    <div style="margin-top: 60px;">
+      <h3 style="font-size: 1.6rem; margin-bottom: 24px;">Customers Also Ordered</h3>
+      <div class="products-grid">
+        {% for rel in related_cakes %}
+          <div class="product-card">
+            <div class="product-image-box">
+              <img src="{% static 'image/' %}{{ rel.image }}" alt="{{ rel.name }}">
+            </div>
+            <div class="product-info">
+              <h4 class="product-title"><a href="{% url 'product_detail' rel.id %}">{{ rel.name }}</a></h4>
+              <div class="product-bottom">
+                <span class="current-price">₹{% if rel.discount_price %}{{ rel.discount_price }}{% else %}{{ rel.price }}{% endif %}</span>
+                <a href="{% url 'product_detail' rel.id %}" class="btn btn-sm btn-outline">View Order</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+
+<!-- Dynamic Price Script -->
+<script>
+  const basePrice = {% if cake.discount_price %}{{ cake.discount_price }}{% else %}{{ cake.price }}{% endif %};
+  const baseOldPrice = {% if cake.discount_price %}{{ cake.price }}{% else %}0{% endif %};
+
+  // Set default date to today or tomorrow
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    const today = new Date();
+    dateInput.value = today.toISOString().split('T')[0];
+    dateInput.min = today.toISOString().split('T')[0];
+  }
+
+  function updateCalculatedPrice(multiplier) {
+    const newPrice = Math.round(basePrice * multiplier);
+    document.getElementById('displayPrice').innerText = '₹' + newPrice;
+    
+    if (baseOldPrice > 0) {
+      const newOldPrice = Math.round(baseOldPrice * multiplier);
+      document.getElementById('displayOldPrice').innerText = '₹' + newOldPrice;
+    }
+
+    // Toggle active chip styling
+    document.querySelectorAll('.weight-chip').forEach(chip => {
+      chip.classList.remove('active-chip');
+      chip.style.borderColor = 'var(--color-border)';
+    });
+
+    const selectedRadio = document.querySelector('input[name="weight"]:checked');
+    if (selectedRadio) {
+      const parentChip = selectedRadio.parentElement.querySelector('.weight-chip');
+      if (parentChip) {
+        parentChip.classList.add('active-chip');
+        parentChip.style.borderColor = 'var(--color-primary)';
+      }
+    }
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mother's Special Cakes ❤️ | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px;">
+
+  <!-- Hero Header -->
+  <div style="background: linear-gradient(135deg, #FFF0F3 0%, #FFE3E8 100%); border-radius: var(--radius-lg); padding: 50px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; border: 1px solid #FFCCD5; box-shadow: var(--shadow-md); margin-bottom: 40px;">
+    <div>
+      <span style="background: #FF4D6D; color: #FFF; font-weight: 700; padding: 4px 14px; border-radius: var(--radius-full); font-size: 0.85rem;">
+        ❤️ MOTHER'S DAY EXCLUSIVE EDITION
+      </span>
+      <h1 style="font-size: 2.8rem; color: #590D22; margin: 14px 0;">Celebrate Mom With Sweet Perfection</h1>
+      <p style="color: #800F2F; font-size: 1.1rem; margin-bottom: 24px;">
+        Handcrafted Red Velvet, Rose Chiffons, and Butterscotch delight cakes customized with heartfelt icing notes. Every slice expresses pure gratitude.
+      </p>
+      <div style="display: flex; gap: 14px;">
+        <a href="#specialCakes" class="btn btn-primary" style="background: #FF4D6D;">Browse Mother's Specials</a>
+        <a href="{% url 'cake_builder' %}" class="btn btn-outline" style="border-color: #590D22; color: #590D22;">Customize For Mom</a>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <img src="{% static 'image/red_velvet_cake.png' %}" alt="Mother's Day Special Cake" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; max-height: 320px; object-fit: cover;">
+    </div>
+  </div>
+
+  <!-- Special Cakes Grid -->
+  <div id="specialCakes">
+    <h2 class="section-title">Curated Mother's Day Specials</h2>
+    <p class="section-subtitle">Baked with organic strawberries, fresh whipping cream, and edible floral garnishes</p>
+
+    <div class="products-grid">
+      {% for cake in cakes %}
+        <div class="product-card">
+          <span class="product-badge" style="background: #FF4D6D;">MOM'S FAVORITE</span>
+
+          <div class="product-image-box">
+            <img src="{% static 'image/' %}{{ cake.image }}" alt="{{ cake.name }}">
+            <button class="btn btn-sm btn-secondary quick-view-btn btn-quickview" data-id="{{ cake.id }}">
+              <i class="fa-solid fa-eye"></i> Quick View
+            </button>
+          </div>
+
+          <div class="product-info">
+            <span class="product-category" style="color: #FF4D6D;">Special Collection</span>
+            <h3 class="product-title"><a href="{% url 'product_detail' cake.id %}">{{ cake.name }}</a></h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 10px;">Flavor: {{ cake.flavor }}</p>
+
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span>({{ cake.rating }} / 5.0)</span>
+            </div>
+
+            <div class="product-bottom">
+              <div class="price-box">
+                <span class="current-price">₹{% if cake.discount_price %}{{ cake.discount_price }}{% else %}{{ cake.price }}{% endif %}</span>
+                {% if cake.discount_price %}
+                  <span class="old-price">₹{{ cake.price }}</span>
+                {% endif %}
+              </div>
+
+              <form action="{% url 'add_to_cart' %}" method="POST" class="ajax-add-cart">
+                {% csrf_token %}
+                <input type="hidden" name="cake_id" value="{{ cake.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="weight" value="1.0 kg">
+                <button type="submit" class="btn btn-sm btn-primary" style="background: #FF4D6D;">
+                  <i class="fa-solid fa-gift"></i> Order
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

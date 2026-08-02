@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SweetCraft Bakery | Artisanal Handcrafted Cakes{% endblock %}</title>
+  <meta name="description" content="Order fresh, handcrafted gourmet cakes, birthday specialities, and luxury multi-tier wedding cakes with same-day delivery.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="{% static 'main.css' %}">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Hidden Server Toast Messages Data -->
+  <div id="serverMessages" style="display: none;">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="server-message-item" data-type="{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    ✨ Free Express Delivery on orders above <span>₹500</span>! Use Code: <span>SWEET10</span> for 10% OFF ✨
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="container navbar" style="max-width: 1380px; padding: 10px 24px;">
+      <a href="{% url 'index' %}" class="nav-brand">
+        <span class="logo-icon">🎂</span>
+        <span>SweetCraft<small style="font-size: 0.58em; color: var(--color-accent); display: block; margin-top: -6px; letter-spacing: 0.5px;">ARTISANAL BAKERY</small></span>
+      </a>
+
+      <!-- Desktop & Mobile Links -->
+      <ul class="nav-menu" style="font-size: 0.81rem; font-weight: 600; gap: 12px; white-space: nowrap;">
+        <li><a href="{% url 'index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Home 🏠</a></li>
+        <li><a href="{% url 'product' %}" class="nav-link {% if request.resolver_match.url_name == 'product' and not request.GET.category %}active{% endif %}">All Cakes 🍰</a></li>
+        <li><a href="{% url 'product' %}?category=special-cakes" class="nav-link">Chef Specials ✨</a></li>
+        <li><a href="{% url 'mothers' %}" class="nav-link {% if request.resolver_match.url_name == 'mothers' %}active{% endif %}">Mom's Special ❤️</a></li>
+        <li><a href="{% url 'product' %}?category=birthday-extravaganza" class="nav-link">Birthday 🎉</a></li>
+        <li><a href="{% url 'product' %}?category=anniversary-special" class="nav-link">Anniversary 💍</a></li>
+        <li><a href="{% url 'product' %}?category=cupcakes-jars" class="nav-link">Jar Cakes 🧁</a></li>
+        <li><a href="{% url 'review' %}" class="nav-link {% if request.resolver_match.url_name == 'review' %}active{% endif %}">Reviews ⭐</a></li>
+        <li><a href="{% url 'contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact 📞</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions" style="gap: 10px; align-items: center;">
+        <!-- Quick Search -->
+        <a href="{% url 'product' %}" class="icon-btn" title="Search Cakes">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <!-- Cart Button -->
+        <a href="{% url 'cart' %}" class="icon-btn" title="Shopping Cart">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span class="badge cart-badge-count">{{ cart_data.total_items|default:0 }}</span>
+        </a>
+
+        <!-- Single User Auth Buttons -->
+        {% if user.is_authenticated %}
+          <a href="{% url 'profile' %}" class="btn btn-sm btn-outline" style="font-size: 0.8rem; padding: 6px 12px;" title="My Account">
+            <i class="fa-solid fa-user"></i> {{ user.first_name|default:user.username }}
+          </a>
+          <a href="{% url 'logout' %}" class="btn btn-sm btn-primary" style="background: var(--color-rose); border-color: var(--color-rose); color: #FFF; font-size: 0.8rem; padding: 6px 12px;" title="Sign Out">
+            Sign Out <i class="fa-solid fa-right-from-bracket"></i>
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn btn-sm btn-primary" style="font-size: 0.8rem; padding: 6px 14px;">Login</a>
+          <a href="{% url 'registration' %}" class="btn btn-sm btn-outline" style="font-size: 0.8rem; padding: 6px 14px;">Sign Up</a>
+        {% endif %}
+
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn" id="mobileNavToggle" style="display: none;">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Content Slot -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Quick View Modal Container -->
+  <div class="modal-backdrop" id="quickViewModal">
+    <div class="modal-card">
+      <button class="modal-close">&times;</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;">
+        <div>
+          <img id="modalCakeImg" src="" alt="Cake Image" style="border-radius: var(--radius-md); width: 100%; height: 260px; object-fit: cover;">
+        </div>
+        <div>
+          <span id="modalCakeCategory" style="font-size: 0.8rem; text-transform: uppercase; color: var(--color-accent-hover); font-weight: 700;"></span>
+          <h2 id="modalCakeName" style="font-size: 1.6rem; margin: 4px 0 10px;"></h2>
+          <div id="modalCakePrice" style="font-size: 1.5rem; font-weight: 800; color: var(--color-primary); margin-bottom: 12px;"></div>
+          <p id="modalCakeDesc" style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 16px;"></p>
+          <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 16px;">Flavor: <span id="modalCakeFlavor" style="color: var(--color-accent-hover);"></span></div>
+
+          <form action="{% url 'add_to_cart' %}" method="POST" class="ajax-add-cart">
+            {% csrf_token %}
+            <input type="hidden" name="cake_id" id="modalCakeIdInput">
+            <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+              <select name="weight" class="form-select" style="width: 120px;">
+                <option value="0.5 kg">0.5 kg</option>
+                <option value="1.0 kg" selected>1.0 kg</option>
+                <option value="2.0 kg">2.0 kg</option>
+              </select>
+              <input type="number" name="quantity" value="1" min="1" max="10" class="form-input" style="width: 80px;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Basket
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 1.8rem; color: #FFF; font-weight: 700; margin-bottom: 12px;">
+          🎂 SweetCraft Bakery
+        </div>
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-bottom: 20px;">
+          Crafting moments of pure joy with organic ingredients, belgian dark chocolates, fresh fruits, and 100% eggless handcrafted recipes.
+        </p>
+        <div style="display: flex; gap: 12px;">
+          <a href="#" class="icon-btn" style="background: rgba(255,255,255,0.1); color: #FFF;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="icon-btn" style="background: rgba(255,255,255,0.1); color: #FFF;"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="icon-btn" style="background: rgba(255,255,255,0.1); color: #FFF;"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'product' %}">Cake Catalog</a></li>
+          <li><a href="{% url 'mothers' %}">Mother's Day Special</a></li>
+          <li><a href="{% url 'cake_builder' %}">Custom Cake Builder</a></li>
+          <li><a href="{% url 'review' %}">Customer Reviews</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'about' %}">About Our Pastry Chefs</a></li>
+          <li><a href="{% url 'contact' %}">Store Location & Map</a></li>
+          <li><a href="{% url 'profile' %}">Track My Order</a></li>
+          <li><a href="#">Privacy & Hygiene Guarantee</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Contact & Store</h4>
+        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px;">
+          📍 104 Bakery Avenue, MG Road, Pune, MH
+        </p>
+        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px;">
+          📞 +91 98765 43210 / 020 2543 9988
+        </p>
+        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+          ⏰ Open Daily: 8:00 AM - 10:30 PM
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div>© 2026 SweetCraft Bakery. All Rights Reserved. Crafted with ❤️ for Cake Lovers.</div>
+      <a href="{% url 'admin_dashboard' %}" style="color: rgba(255,255,255,0.7); font-size: 0.8rem; text-decoration: none; padding: 4px 12px; border: 1px solid rgba(255,255,255,0.3); border-radius: var(--radius-sm); background: rgba(255,255,255,0.08); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" title="Click to Open Admin Panel">
+        🔒 Owner Admin Access
+      </a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{% static 'main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

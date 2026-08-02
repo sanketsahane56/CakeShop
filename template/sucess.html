@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed #{{ order.order_id }} | SweetCraft Bakery{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0 80px; max-width: 800px;">
+
+  <!-- Success Card -->
+  <div style="background: #FFF; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: var(--shadow-lg); padding: 40px; text-align: center;">
+    
+    <div style="width: 80px; height: 80px; background: var(--color-success-bg); color: var(--color-success); font-size: 2.5rem; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h1 style="font-size: 2.4rem; margin-bottom: 10px;">Order Successfully Placed!</h1>
+    <p style="color: var(--color-text-muted); font-size: 1.1rem; margin-bottom: 24px;">
+      Thank you, <strong>{{ order.full_name }}</strong>! Your cake order <strong>#{{ order.order_id }}</strong> is being prepared with love by our master pastry chefs.
+    </p>
+
+    <!-- Delivery Status Timeline -->
+    <div style="background: var(--color-vanilla); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: 30px;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 20px; color: var(--color-primary);">Real-Time Order Tracking</h3>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; position: relative;">
+        <div style="text-align: center; flex: 1;">
+          <div style="width: 36px; height: 36px; background: var(--color-success); color: #FFF; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div style="font-size: 0.85rem; font-weight: 700;">Order Received</div>
+        </div>
+
+        <div style="text-align: center; flex: 1;">
+          <div style="width: 36px; height: 36px; background: var(--color-accent); color: #FFF; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; animation: float 2s infinite;">
+            <i class="fa-solid fa-fire-burner"></i>
+          </div>
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary);">Baking in Oven</div>
+        </div>
+
+        <div style="text-align: center; flex: 1; opacity: 0.5;">
+          <div style="width: 36px; height: 36px; background: #CCC; color: #FFF; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div style="font-size: 0.85rem; font-weight: 700;">Out for Delivery</div>
+        </div>
+
+        <div style="text-align: center; flex: 1; opacity: 0.5;">
+          <div style="width: 36px; height: 36px; background: #CCC; color: #FFF; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;">
+            <i class="fa-solid fa-house-circle-check"></i>
+          </div>
+          <div style="font-size: 0.85rem; font-weight: 700;">Delivered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Receipt Breakdown -->
+    <div style="text-align: left; background: #FFF; border: 1px solid var(--color-border); padding: 24px; border-radius: var(--radius-md); margin-bottom: 30px;">
+      <h3 style="font-size: 1.2rem; border-bottom: 1px solid var(--color-border); padding-bottom: 10px; margin-bottom: 16px;">
+        Order Receipt Summary
+      </h3>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; font-size: 0.95rem;">
+        <div>
+          <div><strong>Order Number:</strong> #{{ order.order_id }}</div>
+          <div><strong>Order Date:</strong> {{ order.created_at|date:"M d, Y - h:i A" }}</div>
+          <div><strong>Payment Method:</strong> {{ order.payment_method }} ({{ order.payment_status }})</div>
+        </div>
+        <div>
+          <div><strong>Recipient:</strong> {{ order.full_name }}</div>
+          <div><strong>Contact:</strong> {{ order.phone }}</div>
+          <div><strong>Shipping Address:</strong> {{ order.address }}, {{ order.city }} - {{ order.pincode }}</div>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--color-border); padding-top: 14px;">
+        <strong>Items Ordered:</strong>
+        <p style="color: var(--color-text-muted); margin-top: 4px;">{{ order.cake_summary }}</p>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--color-border); margin-top: 14px; padding-top: 14px; font-size: 1.2rem; font-weight: 800; color: var(--color-primary);">
+        <span>Total Paid</span>
+        <span>₹{{ order.total_amount }}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 16px;">
+      <button onclick="window.print()" class="btn btn-outline">
+        <i class="fa-solid fa-print"></i> Print Receipt
+      </button>
+      <a href="{% url 'index' %}" class="btn btn-primary">
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
