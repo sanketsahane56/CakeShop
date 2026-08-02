@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cakeshop
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn cakeshop.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: WEB_CONCURRENCY
+        value: 4
